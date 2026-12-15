@@ -1,6 +1,6 @@
 
 import unittest
-from calculator import add, subtract, multiply, divide, power , average
+from calculator import add, subtract, multiply, divide, power , average , percent
 
 class TestCalculator(unittest.TestCase):
 
@@ -23,6 +23,9 @@ class TestCalculator(unittest.TestCase):
     
     def test_average(self): 
         self.assertEqual(average([2, 4, 6]), 4) 
+
+    def test_percent(self):
+        self.assertEqual(percent(25, 200), 12.5)
 
 if __name__ == "__main__":
     unittest.main()
