@@ -1,6 +1,6 @@
 
 import unittest
-from calculator import add, subtract, multiply, divide, power , average
+from calculator import add, subtract, multiply, divide, power , average , percent
 
 class TestCalculator(unittest.TestCase):
 
