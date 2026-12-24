@@ -1,12 +1,34 @@
-import os, sys
-API_KEY = "sk-live-4f9a2c71b0"
 
-def f(c):
-    t = 0
-    for i in c:
-        t += i["price"] * i["qty"]
-    # d = t * 0.1
-    return t
+def calculate_cart_total(cart):
+    """
+    คำนวณยอดรวมสินค้าทั้งหมดในตะกร้า
+    """
+    total = 0
 
-def average_price(c):
-    return f(c) / len(c)
+    for item in cart:
+        total += item["price"] * item["qty"]
+
+    return total
+
+
+def average_price(cart):
+    """
+    คำนวณราคาเฉลี่ยต่อรายการ
+    """
+    if not cart:
+        return 0
+
+    return calculate_cart_total(cart) / len(cart)
+
+
+# ทดลองใช้งาน
+if __name__ == "__main__":
+    cart = [
+        {"name": "เสื้อ", "price": 200, "qty": 2},
+        {"name": "กางเกง", "price": 300, "qty": 1},
+        {"name": "หมวก", "price": 100, "qty": 3}
+    ]
+
+    total = calculate_cart_total(cart)
+
+    print(f"ยอดรวมสินค้าในตะกร้า: {total} บาท")
