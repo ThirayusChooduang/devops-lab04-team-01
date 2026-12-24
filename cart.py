@@ -11,5 +11,7 @@ def f(c):
     return t
 
 def average_price(c):
+    if len(c) == 0:
+        raise ValueError("ตะกร้าสินค้าต้องไม่ว่าง")
     return f(c) / len(c)
     
